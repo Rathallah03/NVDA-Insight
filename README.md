@@ -12,6 +12,7 @@ Prediksi harga penutupan hari perdagangan berikutnya (`Next_Close`) saham **NVID
 ![scikit-learn](https://img.shields.io/badge/Model-Ridge_Regression-F7931E?logo=scikitlearn&logoColor=white)
 ![React](https://img.shields.io/badge/Web-React_19_+_TypeScript-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Build-Vite_6-646CFF?logo=vite&logoColor=white)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1-XlH0-coALdLn86_c73dOEAiJqozWLP-)
 
 </div>
 
@@ -170,7 +171,9 @@ Output yang dihasilkan:
 - `models/ridge_nvda.joblib` — otomatis dibuat juga jika `scikit-learn` dan `joblib` terpasang
 
 ### 3. Jalankan Notebook
-Buka notebook di folder [`notebooks/`](notebooks/) menggunakan Jupyter atau Google Colab (mulai dari [`00_FULL_PIPELINE_NVDA_Insight.ipynb`](notebooks/00_FULL_PIPELINE_NVDA_Insight.ipynb) untuk alur lengkap dari EDA hingga kesimpulan).
+Buka notebook di folder [`notebooks/`](notebooks/) menggunakan Jupyter atau langsung di Google Colab:
+- **Google Colab (Full Pipeline):** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1-XlH0-coALdLn86_c73dOEAiJqozWLP-)
+- **Lokal:** mulai dari [`00_FULL_PIPELINE_NVDA_Insight.ipynb`](notebooks/00_FULL_PIPELINE_NVDA_Insight.ipynb) untuk alur lengkap dari EDA hingga kesimpulan.
 
 ### 4. Jalankan Dasbor Web Interaktif
 ```bash
