@@ -1,0 +1,14 @@
+# Core data analysis & modeling (used in notebooks/)
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+joblib
+
+# Visualization
+matplotlib
+seaborn
+
+# Notebook environment (optional for running locally; Google Colab already includes these)
+jupyter
