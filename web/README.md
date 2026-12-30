@@ -4,10 +4,10 @@ Aplikasi web interaktif untuk proyek Tugas Besar Kecerdasan Buatan **NVDA Insigh
 
 ## Menjalankan Secara Lokal
 
-1. Pastikan data model terbaru sudah diekspor dari `NVidia_stock_history.csv`:
+1. Pastikan data model terbaru sudah diekspor dari `data/NVidia_stock_history.csv`:
 
 ```bash
-python3 ../train_and_export.py
+python3 ../src/train_and_export.py
 ```
 
 2. Jalankan server pengembangan di dalam folder `web/`:
@@ -25,7 +25,7 @@ npm run build
 
 ## Deploy Gratis ke Vercel (Link Publik untuk Tim)
 
-1. Push folder `web/` (bersama `train_and_export.py` dan dataset) ke repositori GitHub `Rathallah03/NVDA-Insight`.
+1. Push repositori `Rathallah03/NVDA-Insight` ke GitHub.
 2. Buka [vercel.com](https://vercel.com) dan login menggunakan akun GitHub.
 3. Klik **Add New -> Project**, lalu pilih repositori `Rathallah03/NVDA-Insight`.
 4. Pada bagian **Root Directory**, klik **Edit** dan pilih folder `web`.
