@@ -10,7 +10,8 @@ when scikit-learn and joblib are available.
 
 Outputs:
   - web/public/data/nvda_model_data.json
-  - model/ridge_nvda.joblib (if scikit-learn & joblib are installed)
+  - models/ridge_nvda_params.json
+  - models/ridge_nvda.joblib (if scikit-learn & joblib are installed)
 """
 
 import csv
@@ -263,10 +264,12 @@ def build_preset(all_rows, date_str, label, note):
 
 
 def main():
-    root = Path(__file__).resolve().parent
-    csv_path = root / "NVidia_stock_history.csv"
+    root = Path(__file__).resolve().parent.parent
+    csv_path = root / "data" / "NVidia_stock_history.csv"
     out_json = root / "web" / "public" / "data" / "nvda_model_data.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
+    models_dir = root / "models"
+    models_dir.mkdir(parents=True, exist_ok=True)
 
     all_rows, supervised = load_and_engineer(csv_path)
     assert len(all_rows) == 6847, f"Expected 6847 raw rows, got {len(all_rows)}"
@@ -596,7 +599,7 @@ def main():
                     "role": "Repositori & Integrasi Notebook, EDA, Preprocessing, Feature Engineering",
                 },
                 {
-                    "name": "Ridho",
+                    "name": "Ridho Darmawan",
                     "nim": "101032400004",
                     "role": "Chronological Split, Seleksi Fitur VIF, Pemodelan OLS & Ridge, Live Forecast",
                 },
@@ -688,6 +691,26 @@ def main():
     print(f"     Test MAPE : {metrics_final['mape']:.4f}% | R2: {metrics_final['r2']:.5f} | Dir Acc: {metrics_final['dir_acc']:.5f}%")
     print(f"     Live T+1  : ${live_pred:.4f} ({live_delta:+.4f} USD / {live_delta_pct:+.4f}%) from ${last_row['Close']:.4f} on {last_row['Date']}")
 
+    # Always export exact Normal Equation model parameters to models/
+    params_path = models_dir / "ridge_nvda_params.json"
+    model_params = {
+        "model_name": artifact["model"]["name"],
+        "method": "StandardScaler + Ridge Regression (Analytical Normal Equation)",
+        "alpha": ALPHA,
+        "features": SELECTED_FEATURES,
+        "scaler_mean": model["scaler_mean"],
+        "scaler_scale": model["scaler_scale"],
+        "coefficients": model["coef"],
+        "intercept": model["intercept"],
+        "close_slope_unscaled": artifact["model"]["closeSlopeUnscaled"],
+        "train_rows": len(train_rows),
+        "test_rows": len(test_rows),
+        "metrics_test": metrics_final,
+    }
+    with open(params_path, "w", encoding="utf-8") as f:
+        json.dump(model_params, f, indent=2)
+    print(f"[OK] Exported model parameters to {params_path} ({params_path.stat().st_size / 1024:.1f} KB)")
+
     # Optional: export scikit-learn .joblib artifact if scikit-learn + joblib are installed
     try:
         import joblib
@@ -701,13 +724,11 @@ def main():
         diff = abs(sk_pred - live_pred)
         assert diff < 1e-10, f"scikit-learn mismatch: {diff}"
 
-        model_dir = root / "model"
-        model_dir.mkdir(exist_ok=True)
-        joblib_path = model_dir / "ridge_nvda.joblib"
+        joblib_path = models_dir / "ridge_nvda.joblib"
         joblib.dump({"pipeline": pipe, "features": SELECTED_FEATURES, "alpha": ALPHA}, joblib_path)
         print(f"[OK] Also saved scikit-learn pipeline to {joblib_path} (diff vs Normal Eq: {diff:.2e})")
     except ImportError:
-        print("[INFO] scikit-learn/joblib not installed in this Python env; JSON artifact generated via exact Normal Equation.")
+        print("[INFO] scikit-learn/joblib not installed in this Python env; exported exact params JSON via Normal Equation.")
 
 
 if __name__ == "__main__":

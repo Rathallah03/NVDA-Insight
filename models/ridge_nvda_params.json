@@ -1,0 +1,49 @@
+{
+  "model_name": "Ridge Fitur Terpilih (Tuned)",
+  "method": "StandardScaler + Ridge Regression (Analytical Normal Equation)",
+  "alpha": 1.0,
+  "features": [
+    "Close",
+    "Daily_Return",
+    "Volatility_20",
+    "Volume_Log",
+    "Intraday_Range",
+    "Open_Close_Change"
+  ],
+  "scaler_mean": [
+    1.3203710162200224,
+    0.17842636811011647,
+    3.3273257263556086,
+    20.066823112288844,
+    4.339782442839291,
+    0.03248996878008815
+  ],
+  "scaler_scale": [
+    2.2761974555295525,
+    3.858724661164052,
+    1.9691878449788398,
+    0.646008597719156,
+    3.1029435906631964,
+    3.2861869795018817
+  ],
+  "coefficients": [
+    2.279597763316663,
+    -0.005411269235100999,
+    -0.00028630039019242814,
+    -0.0009432062934155345,
+    0.0015067295415923786,
+    0.002040536293247031
+  ],
+  "intercept": 1.3226586078679115,
+  "close_slope_unscaled": 1.001494,
+  "train_rows": 5460,
+  "test_rows": 1366,
+  "metrics_test": {
+    "mae": 1.54426,
+    "median_ae": 0.74481,
+    "rmse": 2.61124,
+    "mape": 2.3487,
+    "r2": 0.9982,
+    "dir_acc": 53.88563
+  }
+}
