@@ -122,11 +122,11 @@ NVDA-Insight/
 │   └── Laporan_Tubes_AI_NVDA_Insight_Kelompok_9.pdf
 ├── models/                          # Artefak parameter model terlatih
 │   └── ridge_nvda_params.json
-├── notebooks/                       # Notebook eksperimen (EDA s.d. Full)
-│   ├── NVDA_Insight_EDA.ipynb
-│   ├── NVDA_Insight_v2_Data_Preprocessing.ipynb
-│   ├── NVDA_Insight_v3_Feature_Engineering.ipynb
-│   └── NVDA_Insight_Full.ipynb
+├── notebooks/                       # Notebook eksperimen (Full Pipeline & per tahap)
+│   ├── 00_FULL_PIPELINE_NVDA_Insight.ipynb
+│   ├── 01_NVDA_Insight_EDA.ipynb
+│   ├── 02_NVDA_Insight_Data_Preprocessing.ipynb
+│   └── 03_NVDA_Insight_Feature_Engineering.ipynb
 ├── outputs/                         # 13 grafik evaluasi & diagnostik
 ├── src/                             # Skrip Python reproduksibel
 │   └── train_and_export.py
@@ -170,7 +170,7 @@ Output yang dihasilkan:
 - `models/ridge_nvda.joblib` — otomatis dibuat juga jika `scikit-learn` dan `joblib` terpasang
 
 ### 3. Jalankan Notebook
-Buka notebook di folder [`notebooks/`](notebooks/) menggunakan Jupyter atau Google Colab (mulai dari [`NVDA_Insight_Full.ipynb`](notebooks/NVDA_Insight_Full.ipynb) untuk alur lengkap dari EDA hingga kesimpulan).
+Buka notebook di folder [`notebooks/`](notebooks/) menggunakan Jupyter atau Google Colab (mulai dari [`00_FULL_PIPELINE_NVDA_Insight.ipynb`](notebooks/00_FULL_PIPELINE_NVDA_Insight.ipynb) untuk alur lengkap dari EDA hingga kesimpulan).
 
 ### 4. Jalankan Dasbor Web Interaktif
 ```bash
