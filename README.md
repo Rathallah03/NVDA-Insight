@@ -13,6 +13,7 @@ Prediksi harga penutupan hari perdagangan berikutnya (`Next_Close`) saham **NVID
 ![React](https://img.shields.io/badge/Web-React_19_+_TypeScript-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Build-Vite_6-646CFF?logo=vite&logoColor=white)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1-XlH0-coALdLn86_c73dOEAiJqozWLP-)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-nvda--insight.vercel.app-000000?logo=vercel&logoColor=white)](https://nvda-insight.vercel.app)
 
 </div>
 
@@ -157,6 +158,13 @@ NVDA-Insight/
 
 ## Cara Menjalankan Proyek
 
+### Demo Langsung (Tanpa Instalasi)
+Dasbor web interaktif **NVDA Insight** sudah tersedia secara *online* dan dapat langsung dibuka untuk mencoba demo, melihat evaluasi model, dan simulasi prediksi *What-If*:
+
+- **Live Web App:** [https://nvda-insight.vercel.app](https://nvda-insight.vercel.app)
+
+> Jika Anda ingin menjalankan proyek, melatih ulang model, atau mengembangkan dasbor secara lokal di komputer Anda, ikuti langkah-langkah di bawah ini.
+
 ### 1. Clone Repositori & Siapkan Environment Python
 ```bash
 git clone https://github.com/Rathallah03/NVDA-Insight.git
@@ -184,6 +192,8 @@ Buka notebook di folder [`notebooks/`](notebooks/) menggunakan Jupyter atau lang
 - **Lokal:** mulai dari [`00_FULL_PIPELINE_NVDA_Insight.ipynb`](notebooks/00_FULL_PIPELINE_NVDA_Insight.ipynb) untuk alur lengkap dari EDA hingga kesimpulan.
 
 ### 4. Jalankan Dasbor Web Interaktif
+Anda dapat langsung mengakses versi *production* di [https://nvda-insight.vercel.app](https://nvda-insight.vercel.app), atau menjalankannya secara lokal:
+
 ```bash
 cd web
 npm install
