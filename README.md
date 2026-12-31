@@ -110,6 +110,14 @@ Seluruh grafik lengkap (13 file PNG) tersedia di folder [`outputs/`](outputs/).
 
 ---
 
+## Video Presentasi
+
+Rekaman presentasi Tugas Besar Kecerdasan Buatan Kelompok 9 dapat ditonton melalui YouTube:
+
+[▶️ Tonton Video Presentasi NVDA Insight di YouTube](https://youtu.be/pZwko1og2hQ)
+
+---
+
 ## Struktur Repositori
 
 ```text
